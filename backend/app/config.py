@@ -1,3 +1,4 @@
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,6 +11,18 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000"
     upload_dir: str = "uploads"
     max_upload_mb: int = 20
+
+    @field_validator("database_url")
+    @classmethod
+    def use_psycopg_driver(cls, url: str) -> str:
+        """Accept the plain postgres:// or postgresql:// URLs that hosts such as Neon hand out.
+
+        SQLAlchemy would pick psycopg2 for those, but this app installs psycopg 3.
+        """
+        for scheme in ("postgresql://", "postgres://"):
+            if url.startswith(scheme):
+                return "postgresql+psycopg://" + url[len(scheme):]
+        return url
 
     @property
     def cors_origins_list(self) -> list[str]:

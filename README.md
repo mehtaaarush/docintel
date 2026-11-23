@@ -19,7 +19,7 @@ Questions the document cannot answer are refused rather than guessed at. Ask it 
 |---|---|---|
 | Frontend | Next.js 16, TypeScript, Tailwind | Vercel |
 | API | FastAPI, Pydantic, SQLAlchemy 2.0 | Render (Docker) |
-| Database | PostgreSQL 18, Alembic migrations | Render |
+| Database | PostgreSQL, Alembic migrations | Neon |
 | Vectors | FAISS (IndexFlatIP, cosine) | Local disk |
 | Embeddings | Gemini `gemini-embedding-001`, 3072-dim | Google AI |
 | Generation | Gemini `gemini-3.6-flash` | Google AI |
